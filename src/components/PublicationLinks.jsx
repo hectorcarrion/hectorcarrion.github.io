@@ -26,11 +26,11 @@ export function PublicationLinks({ article }) {
     },
     { label: 'Data', href: article.dataLink, icon: DatabaseIcon },
     { label: 'Models', href: article.modelLink, icon: HuggingFaceIcon },
-    { label: 'Live Demo', href: article.demoLink, icon: OrbitCubeIcon },
+    { label: 'Live demo', href: article.demoLink, icon: OrbitCubeIcon },
   ].filter((link) => link.href)
 
   return (
-    <div className="mt-5 flex flex-wrap gap-2">
+    <div className="pub-links-row mt-5">
       {links.map(({ label, href, icon: Icon }) => (
         <a
           key={label}
@@ -38,9 +38,9 @@ export function PublicationLinks({ article }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${label}: ${article.displayTitle || article.title}`}
-          className="pub-link"
+          className="pub-action-link"
         >
-          <Icon className="h-3.5 w-3.5" />
+          <Icon className="h-4 w-4" />
           <span>{label}</span>
         </a>
       ))}

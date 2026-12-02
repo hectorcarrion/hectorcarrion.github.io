@@ -16,18 +16,16 @@ import navPortraitImage from '@/images/portrait.webp'
 
 const SECTIONS = [
   { id: 'about', label: 'About' },
-  { id: 'news', label: 'News' },
   { id: 'publications', label: 'Publications' },
   { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'honors', label: 'Honors' },
+  { id: 'projects', label: 'Systems' },
+  { id: 'news', label: 'News' },
 ]
 
 export function Header() {
   const router = useRouter()
   const isHome = router.pathname === '/'
   const navRef = useRef(null)
-  const progressRef = useRef(null)
 
   const [isScrolled, setIsScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -82,33 +80,10 @@ export function Header() {
   }
 
   useEffect(() => {
-    let ticking = false
-    const updateScroll = () => {
-      setIsScrolled(window.scrollY > 24)
-      if (progressRef.current) {
-        const max =
-          document.documentElement.scrollHeight - window.innerHeight
-        const progress =
-          max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0
-        progressRef.current.style.transform = `scaleX(${progress})`
-      }
-      ticking = false
-    }
-
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true
-        requestAnimationFrame(updateScroll)
-      }
-    }
-
+    const onScroll = () => setIsScrolled(window.scrollY > 20)
     window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', updateScroll)
-    updateScroll()
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', updateScroll)
-    }
+    onScroll()
+    return () => window.removeEventListener('scroll', onScroll)
   }, [router.asPath])
 
   useEffect(() => {
@@ -136,7 +111,7 @@ export function Header() {
         }
         setActiveSection(current)
       },
-      { rootMargin: '-42% 0px -50% 0px' }
+      { rootMargin: '-38% 0px -52% 0px' }
     )
 
     elements.forEach((el) => observer.observe(el))
@@ -165,19 +140,13 @@ export function Header() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <div
-        className="scroll-progress"
-        ref={progressRef}
-        aria-hidden="true"
-      />
 
       <header
         ref={navRef}
         className={clsx(
           'site-nav',
-          isScrolled && 'is-scrolled',
-          menuOpen && 'menu-open',
-          !isHome && 'always-show-brand is-scrolled'
+          (isScrolled || !isHome) && 'is-scrolled',
+          menuOpen && 'menu-open'
         )}
       >
         <div className="site-nav-inner">
@@ -189,8 +158,8 @@ export function Header() {
             <span className="brand-avatar">
               <Image
                 src={navPortraitImage}
-                width={72}
-                height={72}
+                width={68}
+                height={68}
                 alt="Dr. Héctor Carrión"
                 priority
               />
@@ -223,10 +192,9 @@ export function Header() {
               href={RESUME_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="nav-cv"
             >
               <span>CV</span>
-              <ExternalArrowIcon className="h-3 w-3 opacity-70" />
+              <ExternalArrowIcon className="h-3.5 w-3.5 opacity-70" />
             </a>
           </nav>
 

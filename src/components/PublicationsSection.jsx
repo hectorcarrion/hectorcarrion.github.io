@@ -14,7 +14,6 @@ import {
   HuggingFaceIcon,
   OrbitCubeIcon,
   QuoteIcon,
-  SparklesStarIcon,
   TOPIC_GLYPH_META,
   XMarkIcon,
 } from '@/components/Icons'
@@ -25,8 +24,8 @@ function isSelfAuthor(name) {
 
 function AuthorList({ authors = [] }) {
   const [expanded, setExpanded] = useState(false)
-
   const selfIdx = authors.findIndex(isSelfAuthor)
+
   const renderAuthor = (author, idx, total) => (
     <span key={`${author}-${idx}`}>
       {isSelfAuthor(author) ? (
@@ -82,7 +81,7 @@ function AuthorList({ authors = [] }) {
         onClick={() => setExpanded(true)}
         aria-label={`Show all ${authors.length} authors`}
       >
-        +{hiddenCount}
+        +{hiddenCount} more
       </button>
     </p>
   )
@@ -103,7 +102,7 @@ function TopicGlyphs({ topics = [] }) {
             data-tip={entry.label}
             title={entry.label}
           >
-            <Icon className="h-[14px] w-[14px]" />
+            <Icon className="h-[16px] w-[16px]" />
           </span>
         )
       })}
@@ -160,11 +159,12 @@ function BibtexModal({ bibtex, onClose }) {
         <div className="modal-actions">
           <button
             type="button"
-            className="btn-pill btn-pill-primary btn-pill-sm"
+            className="btn-primary"
+            style={{ height: 40, paddingInline: 18, fontSize: 'var(--text-sm)' }}
             onClick={handleCopy}
           >
             <CopyOutlineIcon className="h-4 w-4" />
-            <span>{copied ? 'Copied!' : 'Copy to clipboard'}</span>
+            <span>{copied ? 'Copied' : 'Copy to clipboard'}</span>
           </button>
         </div>
       </div>
@@ -174,48 +174,37 @@ function BibtexModal({ bibtex, onClose }) {
 
 function PublicationItem({ pub, onOpenBibtex }) {
   const [abstractOpen, setAbstractOpen] = useState(false)
-  const mainHref = pub.paperLink || pub.arxivLink || pub.externalLink || `/articles/${pub.slug}`
-  const isPreprint = /arxiv|preprint/i.test(pub.venue || '') || pub.status === 'Preprint'
+  const mainHref =
+    pub.paperLink || pub.arxivLink || pub.externalLink || `/articles/${pub.slug}`
+  const isPreprint =
+    /arxiv|preprint/i.test(pub.venue || '') || pub.status === 'Preprint'
 
   return (
-    <article className="pub-card" id={pub.slug}>
+    <article className="pub-row" id={pub.slug}>
       <a
         href={mainHref}
         target="_blank"
         rel="noopener noreferrer"
-        className="pub-media"
+        className="pub-media-link"
         tabIndex={-1}
         aria-hidden="true"
       >
-        <span className="pub-figure">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={pub.thumbnail}
-            width="920"
-            height="480"
-            alt=""
-            loading="lazy"
-            decoding="async"
-          />
-        </span>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={pub.thumbnail}
+          width="920"
+          height="480"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
       </a>
 
-      <div className="pub-body">
-        <div className="pub-badges">
-          <span
-            className={clsx(
-              'badge',
-              isPreprint ? 'badge-preprint' : 'badge-venue'
-            )}
-          >
+      <div className="min-w-0">
+        <div className="pub-meta-line">
+          <span className={clsx('pub-venue', isPreprint && 'is-preprint')}>
             {pub.venue}
           </span>
-          {pub.badgeNote && (
-            <span className="badge badge-highlight">
-              <SparklesStarIcon className="h-3 w-3" />
-              <span>{pub.badgeNote}</span>
-            </span>
-          )}
           <TopicGlyphs topics={pub.topics} />
         </div>
 
@@ -227,114 +216,114 @@ function PublicationItem({ pub, onOpenBibtex }) {
 
         <AuthorList authors={pub.authors || [pub.author]} />
 
-        {pub.summary && <p className="pub-tldr">{pub.summary}</p>}
+        {pub.summary && <p className="pub-summary">{pub.summary}</p>}
         {pub.highlight && <p className="pub-result">{pub.highlight}</p>}
 
-        <div className="pub-actions">
+        <div className="pub-links-row">
           {pub.paperLink && (
             <a
-              className="pub-link"
+              className="pub-action-link"
               href={pub.paperLink}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <FileLinesIcon className="h-3.5 w-3.5" />
+              <FileLinesIcon className="h-4 w-4" />
               <span>Paper</span>
             </a>
           )}
           {pub.arxivLink && (
             <a
-              className="pub-link"
+              className="pub-action-link"
               href={pub.arxivLink}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <FileLinesIcon className="h-3.5 w-3.5" />
+              <FileLinesIcon className="h-4 w-4" />
               <span>arXiv</span>
             </a>
           )}
           {pub.websiteLink && (
             <a
-              className="pub-link"
+              className="pub-action-link"
               href={pub.websiteLink}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <GlobeLineIcon className="h-3.5 w-3.5" />
+              <GlobeLineIcon className="h-4 w-4" />
               <span>Project page</span>
             </a>
           )}
           {pub.codeLink && (
             <a
-              className="pub-link"
+              className="pub-action-link"
               href={pub.codeLink}
               target="_blank"
               rel="noopener noreferrer"
             >
               {/github\.com/.test(pub.codeLink) ? (
-                <GitHubBrandIcon className="h-3.5 w-3.5" />
+                <GitHubBrandIcon className="h-4 w-4" />
               ) : (
-                <CodeBracketIcon className="h-3.5 w-3.5" />
+                <CodeBracketIcon className="h-4 w-4" />
               )}
               <span>Code</span>
             </a>
           )}
           {pub.dataLink && (
             <a
-              className="pub-link"
+              className="pub-action-link"
               href={pub.dataLink}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <DatabaseIcon className="h-3.5 w-3.5" />
+              <DatabaseIcon className="h-4 w-4" />
               <span>Data</span>
             </a>
           )}
           {pub.modelLink && (
             <a
-              className="pub-link"
+              className="pub-action-link"
               href={pub.modelLink}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <HuggingFaceIcon className="h-3.5 w-3.5" />
+              <HuggingFaceIcon className="h-4 w-4" />
               <span>Models</span>
             </a>
           )}
           {pub.demoLink && (
             <a
-              className="pub-link"
+              className="pub-action-link"
               href={pub.demoLink}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <OrbitCubeIcon className="h-3.5 w-3.5" />
+              <OrbitCubeIcon className="h-4 w-4" />
               <span>Live demo</span>
             </a>
           )}
           {pub.bibtex && (
             <button
               type="button"
-              className="pub-link"
+              className="pub-action-link"
               onClick={() => onOpenBibtex(pub.bibtex)}
             >
-              <QuoteIcon className="h-3.5 w-3.5" />
+              <QuoteIcon className="h-4 w-4" />
               <span>BibTeX</span>
             </button>
           )}
           {pub.description && (
             <button
               type="button"
-              className="pub-link"
+              className="pub-action-link"
               aria-expanded={abstractOpen}
               aria-controls={`abstract-${pub.slug}`}
               onClick={() => setAbstractOpen((v) => !v)}
             >
-              <AlignLeftIcon className="h-3.5 w-3.5" />
+              <AlignLeftIcon className="h-4 w-4" />
               <span>Abstract</span>
               <ChevronDownSmallIcon
                 className={clsx(
-                  'h-3 w-3 transition-transform',
+                  'h-3.5 w-3.5 transition-transform duration-200',
                   abstractOpen && 'rotate-180'
                 )}
               />
@@ -379,39 +368,41 @@ export function PublicationsSection({ articles }) {
   return (
     <section className="site-section" id="publications">
       <div className="site-container">
-        <header className="section-head section-head--split">
+        <header className="section-head">
           <h2 className="section-title">Publications</h2>
 
           <div
-            className="pub-filter"
-            role="group"
+            className="pub-segmented"
+            role="tablist"
             aria-label="Filter publications"
           >
             <button
               type="button"
-              className={clsx('filter-btn', filter === 'all' && 'is-active')}
-              aria-pressed={filter === 'all'}
+              role="tab"
+              aria-selected={filter === 'all'}
+              className={clsx('pub-seg-tab', filter === 'all' && 'is-active')}
               onClick={() => setFilter('all')}
             >
               <span>All</span>
-              <span className="filter-count">{articles.length}</span>
+              <span className="pub-seg-count">{articles.length}</span>
             </button>
             <button
               type="button"
-              className={clsx('filter-btn', filter === 'first' && 'is-active')}
-              aria-pressed={filter === 'first'}
+              role="tab"
+              aria-selected={filter === 'first'}
+              className={clsx('pub-seg-tab', filter === 'first' && 'is-active')}
               onClick={() => setFilter('first')}
             >
               <span>First author</span>
-              <span className="filter-count">{firstAuthorCount}</span>
+              <span className="pub-seg-count">{firstAuthorCount}</span>
             </button>
           </div>
         </header>
 
-        <div className="pub-list" aria-live="polite">
+        <div className="pub-ledger" aria-live="polite">
           {groupedByYear.map((group) => (
             <Fragment key={group.year}>
-              <div className="pub-year">{group.year}</div>
+              <div className="pub-year-row">{group.year}</div>
               {group.items.map((pub) => (
                 <PublicationItem
                   key={pub.slug}

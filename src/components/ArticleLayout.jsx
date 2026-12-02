@@ -4,7 +4,7 @@ import { formatDate } from '@/lib/formatDate'
 import { Prose } from '@/components/Prose'
 import { Seo } from '@/components/Seo'
 import { PublicationLinks } from '@/components/PublicationLinks'
-import { SparklesStarIcon, TOPIC_GLYPH_META } from '@/components/Icons'
+import { TOPIC_GLYPH_META } from '@/components/Icons'
 
 export function ArticleLayout({ children, meta, isRssFeed = false }) {
   if (isRssFeed) {
@@ -39,7 +39,7 @@ export function ArticleLayout({ children, meta, isRssFeed = false }) {
         <div className="mx-auto max-w-3xl">
           <Link
             href="/#publications"
-            className="pub-link mb-8 inline-flex"
+            className="pub-action-link mb-8 inline-flex"
             aria-label="Back to all publications"
           >
             <span aria-hidden="true">&larr;</span>
@@ -48,18 +48,22 @@ export function ArticleLayout({ children, meta, isRssFeed = false }) {
 
           <article>
             <header>
-              <div className="pub-badges">
-                {meta.venue && (
-                  <span className="badge badge-venue">{meta.venue}</span>
-                )}
-                {meta.badgeNote && (
-                  <span className="badge badge-highlight">
-                    <SparklesStarIcon className="h-3 w-3" />
-                    <span>{meta.badgeNote}</span>
-                  </span>
-                )}
+              <div className="pub-meta-line">
+                <div className="flex flex-wrap items-center gap-3">
+                  {meta.venue && (
+                    <span className="pub-venue">{meta.venue}</span>
+                  )}
+                  <time
+                    dateTime={meta.date}
+                    className="tabular text-[var(--muted)]"
+                    style={{ fontSize: 'var(--text-sm)' }}
+                  >
+                    {formatDate(meta.date)}
+                  </time>
+                </div>
+
                 {meta.topics && meta.topics.length > 0 && (
-                  <div className="inline-flex items-center gap-1.5">
+                  <div className="pub-topic-glyphs">
                     {meta.topics.map((key) => {
                       const entry = TOPIC_GLYPH_META[key]
                       if (!entry) return null
@@ -71,26 +75,21 @@ export function ArticleLayout({ children, meta, isRssFeed = false }) {
                           data-tip={entry.label}
                           title={entry.label}
                         >
-                          <Icon className="h-[14px] w-[14px]" />
+                          <Icon className="h-4 w-4" />
                         </span>
                       )
                     })}
                   </div>
                 )}
-                <time
-                  dateTime={meta.date}
-                  className="text-xs font-medium text-[var(--muted)]"
-                  style={{ fontFamily: 'var(--font-mono)' }}
-                >
-                  {formatDate(meta.date)}
-                </time>
               </div>
 
               <h1
-                className="mt-3 text-3xl sm:text-5xl"
+                className="mt-3"
                 style={{
                   fontFamily: 'var(--font-serif)',
+                  fontSize: 'clamp(2.1rem, 4.4vw, 3.25rem)',
                   lineHeight: 1.08,
+                  letterSpacing: '-0.025em',
                   color: 'var(--text)',
                 }}
               >
@@ -98,7 +97,7 @@ export function ArticleLayout({ children, meta, isRssFeed = false }) {
               </h1>
 
               {meta.authors && (
-                <p className="pub-authors mt-4 text-base">
+                <p className="pub-authors mt-4">
                   {meta.authors.map((a, idx) => (
                     <span key={a}>
                       {/Carri[oó]n/i.test(a) ? (
@@ -116,7 +115,7 @@ export function ArticleLayout({ children, meta, isRssFeed = false }) {
             </header>
 
             {meta.thumbnail && (
-              <div className="mt-8 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--figure-bg)] p-4 shadow-sm">
+              <div className="mt-8 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--figure-bg)] p-4">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={meta.thumbnail}
@@ -128,20 +127,25 @@ export function ArticleLayout({ children, meta, isRssFeed = false }) {
               </div>
             )}
 
-            <div className="side-card mt-8 space-y-4">
-              {meta.summary && (
-                <p className="text-base leading-relaxed text-[var(--text-2)]">
-                  {meta.summary}
-                </p>
-              )}
-              {meta.highlight && (
-                <p className="text-sm font-semibold text-[var(--text)]">
-                  {meta.highlight}
-                </p>
-              )}
-            </div>
+            {(meta.summary || meta.highlight) && (
+              <div className="mt-8 border-y border-[var(--border)] py-5 space-y-3">
+                {meta.summary && (
+                  <p className="m-0 max-w-[62ch] text-[var(--text-2)]">
+                    {meta.summary}
+                  </p>
+                )}
+                {meta.highlight && (
+                  <p
+                    className="m-0 max-w-[62ch] font-semibold text-[var(--text)]"
+                    style={{ fontSize: 'var(--text-sm)' }}
+                  >
+                    {meta.highlight}
+                  </p>
+                )}
+              </div>
+            )}
 
-            <Prose className="mt-10 max-w-none">
+            <Prose className="mt-8 max-w-[62ch]">
               <h2>Abstract</h2>
               <p>{meta.description}</p>
               {children}
@@ -150,8 +154,11 @@ export function ArticleLayout({ children, meta, isRssFeed = false }) {
             {meta.bibtex && (
               <div className="mt-10">
                 <h2
-                  className="mb-3 text-2xl"
-                  style={{ fontFamily: 'var(--font-serif)' }}
+                  className="mb-3"
+                  style={{
+                    fontFamily: 'var(--font-serif)',
+                    fontSize: 'var(--text-heading)',
+                  }}
                 >
                   BibTeX
                 </h2>

@@ -15,6 +15,7 @@ export function PublicationLinks({ article }) {
       href: article.paperLink || (!article.arxivLink && article.externalLink),
       icon: FileLinesIcon,
     },
+    { label: 'DOI', href: article.doiLink, icon: FileLinesIcon },
     { label: 'arXiv', href: article.arxivLink, icon: FileLinesIcon },
     { label: 'Project page', href: article.websiteLink, icon: GlobeLineIcon },
     {

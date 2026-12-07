@@ -242,6 +242,17 @@ function PublicationItem({ pub, onOpenBibtex }) {
               <span>Paper</span>
             </a>
           )}
+          {pub.doiLink && (
+            <a
+              className="pub-link"
+              href={pub.doiLink}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FileLinesIcon className="h-3.5 w-3.5" />
+              <span>DOI</span>
+            </a>
+          )}
           {pub.arxivLink && (
             <a
               className="pub-link"

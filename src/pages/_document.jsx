@@ -35,7 +35,7 @@ export default function Document() {
         />
         <meta
           name="theme-color"
-          content="#1B1C1F"
+          content="#18191C"
           media="(prefers-color-scheme: dark)"
         />
         <link rel="icon" href="/favicon.ico?v=2026-10-round" sizes="any" />
@@ -46,9 +46,9 @@ export default function Document() {
           href="https://fonts.gstatic.com"
           crossOrigin="anonymous"
         />
-        {/* Function Typography: Financier Display -> Playfair Display (official alternate), FT Base -> Inter, DM Mono */}
+        {/* Strict 2-font pairing: Financier Display / Playfair Display + FT Base / Inter */}
         <link
-          href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@300..700&family=Playfair+Display:ital,wght@0,400..600;1,400..500&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap"
           rel="stylesheet"
         />
         <script dangerouslySetInnerHTML={{ __html: modeScript }} />

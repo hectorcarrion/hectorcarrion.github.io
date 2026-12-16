@@ -77,7 +77,7 @@ export function ResumeWidget() {
           <BriefcaseLineIcon className="h-[18px] w-[18px] text-[var(--accent)]" />
           <span>Work &amp; school</span>
         </h3>
-        <span className="resume-widget-badge">6+ YoE</span>
+        <span className="resume-widget-sub">6+ years</span>
       </div>
 
       <ol className="resume-widget-list">
@@ -104,9 +104,9 @@ export function ResumeWidget() {
                 </a>
                 <span
                   className="resume-date"
-                  aria-label={`${role.start} until ${role.end}`}
+                  aria-label={`${role.start} to ${role.end}`}
                 >
-                  {role.start} &ndash; {role.end}
+                  {role.start}&ndash;{role.end}
                 </span>
               </div>
               <div className="resume-title">{role.title}</div>
@@ -115,15 +115,17 @@ export function ResumeWidget() {
         ))}
       </ol>
 
-      <a
-        href={RESUME_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="btn-pill btn-pill-ghost btn-pill-sm mt-5 w-full"
-      >
-        <DownloadFileIcon className="h-4 w-4" />
-        <span>Download full CV (PDF)</span>
-      </a>
+      <div className="resume-widget-foot">
+        <a
+          href={RESUME_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="resume-download-link"
+        >
+          <DownloadFileIcon className="h-4 w-4" />
+          <span>Download full CV (PDF)</span>
+        </a>
+      </div>
     </div>
   )
 }

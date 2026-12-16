@@ -1,33 +1,19 @@
 import Image from 'next/image'
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import clsx from 'clsx'
 
 import { Seo } from '@/components/Seo'
-import { HeroCanvas } from '@/components/HeroCanvas'
+import { WorldModelStage } from '@/components/WorldModelStage'
 import { ResumeWidget } from '@/components/ResumeWidget'
 import { PublicationsSection } from '@/components/PublicationsSection'
 import {
-  ArrowRightIcon,
-  CalendarIcon,
   ChevronDownSmallIcon,
-  DiffusionGlyph,
   DownloadFileIcon,
   ExternalArrowIcon,
-  FileLinesIcon,
-  FlaskIcon,
   GitHubBrandIcon,
-  GraduationCapIcon,
   HuggingFaceIcon,
-  JepaGlyph,
   LinkedInBrandIcon,
   MailOutlineIcon,
-  MedAIGlyph,
-  OrbitCubeIcon,
-  RocketOutlineIcon,
-  SparklesStarIcon,
-  ThreeDVisionGlyph,
-  TrophyOutlineIcon,
-  WorldModelGlyph,
 } from '@/components/Icons'
 import { RESUME_URL } from '@/lib/resume'
 import {
@@ -53,20 +39,10 @@ import logoCountie from '@/images/logos/countie.svg'
 import logoBreedie from '@/images/logos/breedie.svg'
 import logoVesta from '@/images/logos/vesta.svg'
 
-const HERO_DOMAIN_CHIPS = [
-  { label: 'World Models', Icon: WorldModelGlyph, cls: 'chip-1' },
-  { label: '3D Vision', Icon: ThreeDVisionGlyph, cls: 'chip-2' },
-  { label: 'Med AI', Icon: MedAIGlyph, cls: 'chip-3' },
-  { label: 'JEPA', Icon: JepaGlyph, cls: 'chip-4' },
-  { label: 'Diffusion', Icon: DiffusionGlyph, cls: 'chip-5' },
-]
-
 const NEWS_ITEMS = [
   {
     date: 'Sep 2026',
     dateTime: '2026-09',
-    highlight: true,
-    icon: RocketOutlineIcon,
     content: (
       <>
         Joined{' '}
@@ -85,8 +61,6 @@ const NEWS_ITEMS = [
   {
     date: 'Sep 2026',
     dateTime: '2026-09',
-    highlight: true,
-    icon: TrophyOutlineIcon,
     content: (
       <>
         Presented two first-author papers at <strong>MICCAI 2026</strong>:{' '}
@@ -123,8 +97,6 @@ const NEWS_ITEMS = [
   {
     date: 'Jun 2026',
     dateTime: '2026-06',
-    highlight: true,
-    icon: GraduationCapIcon,
     content: (
       <>
         Completed my <strong>Ph.D. in Computer Science</strong> at{' '}
@@ -150,8 +122,6 @@ const NEWS_ITEMS = [
   {
     date: 'Jul 2025',
     dateTime: '2025-07',
-    highlight: false,
-    icon: FileLinesIcon,
     content: (
       <>
         Published our study on{' '}
@@ -169,8 +139,6 @@ const NEWS_ITEMS = [
   {
     date: 'Jun 2025',
     dateTime: '2025-06',
-    highlight: true,
-    icon: OrbitCubeIcon,
     content: (
       <>
         Released{' '}
@@ -181,8 +149,8 @@ const NEWS_ITEMS = [
         >
           TARDIS STRIDE
         </a>
-        , our 1B-parameter spatio-temporal world model and street-view autonomy
-        dataset at Tera AI, with{' '}
+        , our spatio-temporal world model and street-view autonomy dataset at
+        Tera AI, with{' '}
         <a
           href="https://github.com/tera-ai/tardis"
           target="_blank"
@@ -205,8 +173,6 @@ const NEWS_ITEMS = [
   {
     date: 'May 2025',
     dateTime: '2025-05',
-    highlight: false,
-    icon: FileLinesIcon,
     content: (
       <>
         Published{' '}
@@ -224,8 +190,6 @@ const NEWS_ITEMS = [
   {
     date: 'Sep 2024',
     dateTime: '2024-09',
-    highlight: false,
-    icon: FileLinesIcon,
     content: (
       <>
         Published{' '}
@@ -243,8 +207,6 @@ const NEWS_ITEMS = [
   {
     date: 'Jun 2024',
     dateTime: '2024-06',
-    highlight: true,
-    icon: RocketOutlineIcon,
     content: (
       <>
         Joined{' '}
@@ -255,16 +217,14 @@ const NEWS_ITEMS = [
         >
           Tera AI
         </a>{' '}
-        as <strong>Founding Lead Research Scientist</strong> to build world
-        models for spatial reasoning and autonomy.
+        as <strong>Founding Lead Research Scientist</strong> (Employee #3) to
+        build world models for spatial reasoning and autonomy.
       </>
     ),
   },
   {
     date: 'Oct 2023',
     dateTime: '2023-10',
-    highlight: true,
-    icon: SparklesStarIcon,
     content: (
       <>
         Presented our first-author paper <a href="#fedd">FEDD</a> on diffusion
@@ -276,8 +236,6 @@ const NEWS_ITEMS = [
   {
     date: 'Jun 2023',
     dateTime: '2023-06',
-    highlight: false,
-    icon: FlaskIcon,
     content: (
       <>
         Joined <strong>Google Research</strong> as a Ph.D. Student Researcher
@@ -289,21 +247,20 @@ const NEWS_ITEMS = [
 
 const EXPERIENCE_WORK = [
   {
-    date: 'Sep 2026 – now',
+    date: 'Sep 2026–Present',
     role: 'World Model Team Lead',
     org: 'Function',
     href: 'https://www.functionhealth.com/',
     logo: logoFunction,
-    current: true,
-    desc: 'Directing the World Model team on JEPA and autoregressive multimodal models over longitudinal lab tests, imaging, and member health history to monitor early indicators and surface actionable insights.',
+    desc: 'Directing the World Model team and roadmap on JEPA and autoregressive architectures over longitudinal lab tests, imaging, and member history. Demonstrated self-supervised methods outperforming and outscaling FST (>2x) on clinical trajectory predictions.',
   },
   {
-    date: '2024 – 2026',
+    date: '2024–2026',
     role: 'Founding Lead Research Scientist',
     org: 'Tera AI',
     href: 'https://www.tera-ai.com/',
     logo: logoTera,
-    desc: 'Set and executed the founding research agenda in spatial reasoning and embodied world models; led TARDIS & STRIDE, a 1B-parameter spatio-temporal transformer for autonomy.',
+    desc: 'Employee #3; set and delivered AI R&D milestones behind $25M+ raised across Pre-Seed, Seed, and Series A (>10x valuation growth). Led TARDIS and STRIDE (with P. Perona and J. Malik) and trained a >7B-parameter spatio-temporal world model from scratch on 64 H100s.',
   },
   {
     date: 'Summer 2023',
@@ -311,86 +268,86 @@ const EXPERIENCE_WORK = [
     org: 'Google Research',
     href: 'https://research.google/',
     logo: logoGoogle,
-    desc: 'Trained unified multimodal video-and-image foundation encoders, improving downstream transfer by >25% over single-modality encoders.',
+    desc: 'Trained unified multimodal video-image foundation encoders, improving downstream transfer by >25% over deployed single-modality baselines.',
   },
   {
-    date: '2021 – 2022',
+    date: '2021–2022',
     role: 'AI Resident (Ph.D.)',
     org: 'X, The Moonshot Factory (Google [X])',
     href: 'https://x.company/',
     logo: logoX,
-    desc: 'Built simulation, edge-perception, and aerial/ground vision models for autonomous platforms, exceeding target benchmarks and earning granted Google patents.',
+    desc: 'Built simulation, edge-perception, and aerial/ground computer vision systems for autonomous platforms, exceeding deployment benchmarks and earning granted Google patents.',
   },
   {
-    date: '2020 – 2026',
+    date: '2020–2026',
     role: 'Graduate Student Researcher',
     org: 'UC Santa Cruz & UC Berkeley',
     href: 'https://www.ucsc.edu/',
     logo: logoUCSC,
-    desc: 'Developed metric 3D reconstruction (DermDepth), controllable diffusion priors (cgDDI, FEDD), and self-supervised temporal stage discovery (HealNet) for label-constrained medical data.',
+    desc: 'Built label-efficient medical vision models (<100 labeled samples) using controllable diffusion (cgDDI, FEDD) and monocular metric 3D reconstruction (DermDepth), plus temporal SSL stage discovery (HealNet) for DARPA-funded NIH bioelectronic studies.',
   },
 ]
 
 const EXPERIENCE_EDU = [
   {
-    date: '2020 – 2026',
+    date: '2020–2026',
     role: 'Ph.D. in Computer Science',
     org: 'University of California, Santa Cruz',
     logo: logoUCSC,
-    desc: 'Advised by Dr. Narges Norouzi (UC Berkeley). 3.92 GPA. Focus on self-supervised temporal dynamics, metric 3D vision, diffusion, and medical AI.',
+    desc: 'Advisor: Dr. Narges Norouzi (UC Berkeley). 3.92 GPA.',
   },
   {
-    date: '2017 – 2021',
+    date: '2017–2021',
     role: 'B.Sc. in Computer Science',
     org: 'University of Puerto Rico, Río Piedras',
     logo: logoUpr,
-    desc: 'Undergraduate Research Assistant with Dr. Rémi Mégret on self-supervised multi-day video re-identification. 3.75 GPA.',
+    desc: 'Research PI: Dr. Rémi Mégret. 3.75 GPA.',
   },
   {
-    date: '2018 – 2019',
+    date: '2018–2019',
     role: 'Software Engineering & Design',
     org: 'Apple Developer Academy, Univ. of Naples Federico II',
     logo: logoApple,
-    desc: 'Full-stack native iOS engineering, interface design, and on-device CoreML apps.',
+    desc: 'Full-stack iOS engineering, interface design, and on-device CoreML applications.',
   },
 ]
 
 const PROJECTS = [
   {
-    name: 'Function · World Models',
-    tag: 'Longitudinal Health',
+    name: 'Function World Models',
+    meta: 'Longitudinal health',
     logo: logoFunction,
     href: 'https://www.functionhealth.com/',
     linkLabel: 'functionhealth.com',
     desc: 'JEPA and autoregressive models over longitudinal lab tests, imaging, and health history to monitor early indicators and surface member insights.',
   },
   {
-    name: 'Tera AI · TARDIS & STRIDE',
-    tag: 'Embodied Autonomy',
+    name: 'Tera AI: TARDIS & STRIDE',
+    meta: 'Embodied autonomy',
     logo: logoTera,
     href: 'https://github.com/tera-ai/tardis',
     linkLabel: 'github.com/tera-ai/tardis',
-    desc: 'Open-source 1B-parameter spatio-temporal transformer and 360° road-network graph uniting view synthesis, georeferencing, and action prediction.',
-  },
-  {
-    name: 'Visia AI',
-    tag: 'Technical Advisor',
-    logo: logoVisia,
-    href: 'https://www.visia.ai/',
-    linkLabel: 'visia.ai',
-    desc: 'Advising on computer vision for inbound material visibility, hazard monitoring, and recyclability.',
+    desc: 'Open-source spatio-temporal transformer and 360° road-network graph uniting view synthesis, georeferencing, and action prediction.',
   },
   {
     name: 'DermDepth & D-Synth',
-    tag: 'Open Weights & Space',
+    meta: 'Open weights & Space',
     logo: logoUCSC,
     href: 'https://huggingface.co/spaces/hcarrion/DermDepth',
     linkLabel: 'Hugging Face Space',
     desc: 'Monocular metric 3D skin reconstruction model and synthetic 3D dataset estimating millimeter geometry from a single photograph.',
   },
   {
+    name: 'Visia AI',
+    meta: 'Technical advisor',
+    logo: logoVisia,
+    href: 'https://www.visia.ai/',
+    linkLabel: 'visia.ai',
+    desc: 'Advising on computer vision for inbound material visibility, hazard monitoring, and recyclability.',
+  },
+  {
     name: 'Breedie',
-    tag: 'iOS · On-Device ML',
+    meta: 'iOS on-device ML',
     logo: logoBreedie,
     href: 'https://apps.apple.com/th/app/breedie/id1492837097',
     linkLabel: 'App Store',
@@ -398,7 +355,7 @@ const PROJECTS = [
   },
   {
     name: 'Countie & Vesta',
-    tag: 'Open Source',
+    meta: 'Open source',
     logo: logoCountie,
     secondLogo: logoVesta,
     href: 'https://github.com/hectorcarrion/Countie',
@@ -408,45 +365,32 @@ const PROJECTS = [
 ]
 
 export default function Home({ articles }) {
-  const heroRef = useRef(null)
-  const portraitRef = useRef(null)
-  const ledeRef = useRef(null)
   const [newsExpanded, setNewsExpanded] = useState(false)
-
   const visibleNews = newsExpanded ? NEWS_ITEMS : NEWS_ITEMS.slice(0, 6)
 
   return (
     <>
       <Seo />
 
-      {/* ===================== Hero ===================== */}
-      <section className="hero" id="top" ref={heroRef}>
-        <div className="hero-glow" aria-hidden="true" />
-        <div className="hero-spotlight" aria-hidden="true" />
-        <HeroCanvas
-          heroRef={heroRef}
-          portraitRef={portraitRef}
-          ledeRef={ledeRef}
-        />
-
-        <div className="site-container hero-grid">
-          <div className="hero-text">
-            <a className="status-badge" href="#experience">
-              <span className="status-dot" aria-hidden="true" />
-              <span>World Model Team Lead @ Function</span>
-              <ArrowRightIcon className="h-3.5 w-3.5" />
-            </a>
-
-            <h1 className="hero-name">
-              <span className="word">
-                <span>Dr. Héctor</span>
-              </span>{' '}
-              <span className="word">
-                <span className="hero-name-accent">Carrión</span>
+      {/* ===================== Monumental Hero + Interactive World-Modeling Stage ===================== */}
+      <section className="hero" id="top">
+        <div className="site-container">
+          <div className="hero-header">
+            <h1 className="hero-title">
+              <span>Dr. Héctor</span>
+              <span className="hero-inline-portrait">
+                <Image
+                  src={profileImage}
+                  width={204}
+                  height={204}
+                  alt="Portrait of Dr. Héctor Carrión"
+                  priority
+                />
               </span>
+              <span className="hero-surname">Carrión</span>
             </h1>
 
-            <p className="hero-role">
+            <p className="hero-lede">
               World Model Team Lead at{' '}
               <a
                 href="https://www.functionhealth.com/"
@@ -454,8 +398,8 @@ export default function Home({ articles }) {
                 rel="noopener noreferrer"
               >
                 Function
-              </a>{' '}
-              &middot; CS Ph.D. (
+              </a>
+              , CS Ph.D. from{' '}
               <a
                 href="https://www.ucsc.edu/"
                 target="_blank"
@@ -463,7 +407,7 @@ export default function Home({ articles }) {
               >
                 UC Santa Cruz
               </a>{' '}
-              /{' '}
+              and{' '}
               <a
                 href="https://www.berkeley.edu/"
                 target="_blank"
@@ -471,7 +415,7 @@ export default function Home({ articles }) {
               >
                 UC Berkeley
               </a>
-              ) &middot; ex-
+              . Previously{' '}
               <a
                 href="https://www.tera-ai.com/"
                 target="_blank"
@@ -479,7 +423,7 @@ export default function Home({ articles }) {
               >
                 Tera AI
               </a>{' '}
-              &amp;{' '}
+              and{' '}
               <a
                 href="https://research.google/"
                 target="_blank"
@@ -487,17 +431,12 @@ export default function Home({ articles }) {
               >
                 Google Research
               </a>
+              .
             </p>
 
-            <p className="hero-lede" ref={ledeRef}>
-              I build <strong>multimodal world models</strong> that learn how
-              physical and biological systems change across space, time, and
-              interventions, spanning 3D autonomy and longitudinal human health.
-            </p>
-
-            <div className="hero-cta">
+            <div className="hero-actions">
               <a
-                className="btn-pill btn-pill-primary"
+                className="btn-primary"
                 href={RESUME_URL}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -505,106 +444,66 @@ export default function Home({ articles }) {
                 <DownloadFileIcon className="h-[18px] w-[18px]" />
                 <span>Download CV</span>
               </a>
-              <a
-                className="btn-pill btn-pill-ghost"
-                href={`mailto:${CONTACT_EMAIL}`}
-              >
-                <MailOutlineIcon className="h-[18px] w-[18px]" />
-                <span>Get in touch</span>
-              </a>
-              <a
-                className="btn-pill btn-pill-ghost"
-                href={BOOKING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <CalendarIcon className="h-[18px] w-[18px]" />
-                <span>Schedule a 1:1</span>
-              </a>
-            </div>
 
-            <ul className="hero-social" aria-label="Profiles">
-              <li>
+              <div className="hero-links">
                 <a
-                  href={GITHUB_URL}
+                  className="hero-text-link"
+                  href={BOOKING_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="GitHub"
-                  data-tip="GitHub"
                 >
-                  <GitHubBrandIcon className="h-[19px] w-[19px]" />
+                  Schedule a 1:1
                 </a>
-              </li>
-              <li>
-                <a
-                  href={HUGGINGFACE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Hugging Face"
-                  data-tip="Hugging Face"
-                >
-                  <HuggingFaceIcon className="h-[19px] w-[19px]" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={LINKEDIN_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  data-tip="LinkedIn"
-                >
-                  <LinkedInBrandIcon className="h-[19px] w-[19px]" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  aria-label="Email"
-                  data-tip="Email"
-                >
-                  <MailOutlineIcon className="h-[19px] w-[19px]" />
-                </a>
-              </li>
-            </ul>
+
+                <div className="hero-icon-links" aria-label="Profiles">
+                  <a
+                    href={GITHUB_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub"
+                    title="GitHub"
+                  >
+                    <GitHubBrandIcon className="h-[19px] w-[19px]" />
+                  </a>
+                  <a
+                    href={HUGGINGFACE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Hugging Face"
+                    title="Hugging Face"
+                  >
+                    <HuggingFaceIcon className="h-[19px] w-[19px]" />
+                  </a>
+                  <a
+                    href={LINKEDIN_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn"
+                    title="LinkedIn"
+                  >
+                    <LinkedInBrandIcon className="h-[19px] w-[19px]" />
+                  </a>
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}`}
+                    aria-label="Email"
+                    title={CONTACT_EMAIL}
+                  >
+                    <MailOutlineIcon className="h-[19px] w-[19px]" />
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div className="hero-portrait">
-            <div className="portrait-ring" ref={portraitRef}>
-              <Image
-                src={profileImage}
-                width={640}
-                height={640}
-                alt="Portrait of Dr. Héctor Carrión"
-                priority
-              />
-              <span className="portrait-glare" aria-hidden="true" />
-            </div>
-
-            {HERO_DOMAIN_CHIPS.map(({ label, Icon, cls }) => (
-              <span key={label} className={clsx('portrait-chip', cls)}>
-                <Icon className="h-3.5 w-3.5" />
-                <span>{label}</span>
-              </span>
-            ))}
-
-            <ul className="portrait-chips-mobile" aria-label="Research areas">
-              {HERO_DOMAIN_CHIPS.map(({ label, Icon }) => (
-                <li key={label}>
-                  <Icon className="h-3.5 w-3.5" />
-                  <span>{label}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <WorldModelStage />
         </div>
       </section>
 
-      {/* ===================== About + Signature Resume Widget ===================== */}
+      {/* ===================== About + Signature Work & School Logo Widget ===================== */}
       <section className="site-section" id="about">
         <div className="site-container">
           <div className="about-grid">
-            <header className="section-head about-heading">
+            <header className="about-heading">
               <h2 className="section-title">About</h2>
             </header>
 
@@ -637,10 +536,10 @@ export default function Home({ articles }) {
                   Tera AI
                 </a>
                 , where I led <a href="#tardis-stride">TARDIS &amp; STRIDE</a>{' '}
-                (with Pietro Perona and Jitendra Malik), a 1B-parameter
-                spatio-temporal world model for street-view synthesis,
-                georeferencing, and action prediction. Earlier, I built
-                multimodal video-image encoders and simulation systems at{' '}
+                (with Pietro Perona and Jitendra Malik), a spatio-temporal world
+                model for street-view synthesis, georeferencing, and action
+                prediction. Earlier, I built multimodal video-image encoders and
+                simulation systems at{' '}
                 <a
                   href="https://research.google/"
                   target="_blank"
@@ -681,13 +580,14 @@ export default function Home({ articles }) {
                 self-supervised temporal stage discovery (
                 <a href="#healnet">HealNet</a>), controllable diffusion priors
                 for underrepresented populations (<a href="#cgddi">cgDDI</a>,{' '}
-                <a href="#fedd">FEDD</a>), and closed-loop bioelectronic
-                imaging pipelines.
+                <a href="#fedd">FEDD</a>), and closed-loop bioelectronic imaging
+                pipelines.
               </p>
 
               <p>
-                A practical focus on building reliable systems that
-                directly contribute to real-life positive impact shapes how I lead teams, advise{' '}
+                A practical focus on building reliable systems that directly
+                contribute to real-life positive impact shapes how I lead teams,
+                advise{' '}
                 <a
                   href="https://www.visia.ai/"
                   target="_blank"
@@ -697,19 +597,6 @@ export default function Home({ articles }) {
                 </a>
                 , and open-source models and datasets.
               </p>
-
-              <div className="side-card mt-7">
-                <h3 className="side-title">Research focus</h3>
-                <ul className="chips">
-                  <li>World Models</li>
-                  <li>JEPA &amp; Autoregressive Dynamics</li>
-                  <li>3D Vision</li>
-                  <li>Diffusion Models</li>
-                  <li>Medical AI</li>
-                  <li>Self-Supervised Learning</li>
-                  <li>Embodied Autonomy</li>
-                </ul>
-              </div>
             </div>
 
             <aside className="about-resume" aria-label="Work and school">
@@ -717,118 +604,61 @@ export default function Home({ articles }) {
             </aside>
 
             <aside className="about-glance" aria-label="At a glance">
-              <div className="side-card">
-                <h3 className="side-title">At a glance</h3>
-                <dl className="facts">
-                  <div>
-                    <dt>Role</dt>
-                    <dd>World Model Team Lead &middot; Function</dd>
-                  </div>
-                  <div>
-                    <dt>Ph.D.</dt>
-                    <dd>UC Santa Cruz &middot; Adv. N. Norouzi (Berkeley)</dd>
-                  </div>
-                  <div>
-                    <dt>Advisory</dt>
-                    <dd>
-                      <a
-                        href="https://www.visia.ai/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Visia AI
-                      </a>{' '}
-                      (2021&ndash;present)
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Contact</dt>
-                    <dd>
-                      <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-                    </dd>
-                  </div>
-                </dl>
-              </div>
+              <dl className="facts">
+                <div>
+                  <dt>Focus</dt>
+                  <dd>
+                    World models, JEPA, 3D vision, diffusion, medical AI,
+                    physical AI
+                  </dd>
+                </div>
+                <div>
+                  <dt>Ph.D.</dt>
+                  <dd>UC Santa Cruz · Advisor Dr. Narges Norouzi (Berkeley)</dd>
+                </div>
+                <div>
+                  <dt>Advisory</dt>
+                  <dd>
+                    <a
+                      href="https://www.visia.ai/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Visia AI
+                    </a>{' '}
+                    (2021&ndash;present)
+                  </dd>
+                </div>
+                <div>
+                  <dt>Contact</dt>
+                  <dd>
+                    <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+                  </dd>
+                </div>
+              </dl>
             </aside>
           </div>
         </div>
       </section>
 
-      {/* ===================== News ===================== */}
-      <section className="site-section" id="news">
-        <div className="site-container">
-          <header className="section-head">
-            <h2 className="section-title">News</h2>
-          </header>
-
-          <ol className="news-list">
-            {visibleNews.map((item, idx) => {
-              const Icon = item.icon
-              return (
-                <li
-                  key={`${item.dateTime}-${idx}`}
-                  className={clsx(
-                    'news-item',
-                    item.highlight && 'is-highlight'
-                  )}
-                >
-                  <time className="news-date" dateTime={item.dateTime}>
-                    {item.date}
-                  </time>
-                  <span className="news-icon" aria-hidden="true">
-                    <Icon className="h-4 w-4" />
-                  </span>
-                  <p>{item.content}</p>
-                </li>
-              )
-            })}
-          </ol>
-
-          {NEWS_ITEMS.length > 6 && (
-            <button
-              type="button"
-              className="text-btn"
-              aria-expanded={newsExpanded}
-              onClick={() => setNewsExpanded((v) => !v)}
-            >
-              <span>
-                {newsExpanded
-                  ? 'Show less'
-                  : `Show all news (${NEWS_ITEMS.length})`}
-              </span>
-              <ChevronDownSmallIcon
-                className={clsx(
-                  'h-3.5 w-3.5 transition-transform',
-                  newsExpanded && 'rotate-180'
-                )}
-              />
-            </button>
-          )}
-        </div>
-      </section>
-
-      {/* ===================== Publications ===================== */}
+      {/* ===================== Publications — Open Editorial Ledger ===================== */}
       <PublicationsSection articles={articles} />
 
-      {/* ===================== Experience ===================== */}
-      <section className="site-section" id="experience">
+      {/* ===================== Full-Bleed Midnight Band: Experience, Education & Honors ===================== */}
+      <section className="band-midnight" id="experience">
         <div className="site-container">
           <header className="section-head">
-            <h2 className="section-title">Experience</h2>
+            <h2 className="section-title">Experience &amp; background</h2>
           </header>
 
-          <div className="exp-grid">
-            <div className="exp-col">
-              <h3 className="exp-col-title">
-                <FlaskIcon className="h-4 w-4" />
-                <span>Research &amp; industry leadership</span>
+          <div className="exp-split">
+            <div>
+              <h3 className="exp-col-heading">
+                Research &amp; industry leadership
               </h3>
               <ol className="exp-list">
                 {EXPERIENCE_WORK.map((item) => (
-                  <li
-                    key={`${item.org}-${item.date}`}
-                    className={clsx('exp-item', item.current && 'is-current')}
-                  >
+                  <li key={`${item.org}-${item.date}`} className="exp-row">
                     <div className="exp-logo">
                       <Image
                         src={item.logo}
@@ -838,8 +668,10 @@ export default function Home({ articles }) {
                       />
                     </div>
                     <div>
-                      <span className="exp-date">{item.date}</span>
-                      <h4 className="exp-role">{item.role}</h4>
+                      <div className="exp-row-head">
+                        <h4 className="exp-role">{item.role}</h4>
+                        <span className="exp-date">{item.date}</span>
+                      </div>
                       <p className="exp-org">
                         <a
                           href={item.href}
@@ -856,14 +688,11 @@ export default function Home({ articles }) {
               </ol>
             </div>
 
-            <div className="exp-col">
-              <h3 className="exp-col-title">
-                <GraduationCapIcon className="h-4 w-4" />
-                <span>Education</span>
-              </h3>
+            <div>
+              <h3 className="exp-col-heading">Education</h3>
               <ol className="exp-list">
                 {EXPERIENCE_EDU.map((item) => (
-                  <li key={item.role} className="exp-item">
+                  <li key={item.role} className="exp-row">
                     <div className="exp-logo">
                       <Image
                         src={item.logo}
@@ -873,74 +702,127 @@ export default function Home({ articles }) {
                       />
                     </div>
                     <div>
-                      <span className="exp-date">{item.date}</span>
-                      <h4 className="exp-role">{item.role}</h4>
+                      <div className="exp-row-head">
+                        <h4 className="exp-role">{item.role}</h4>
+                        <span className="exp-date">{item.date}</span>
+                      </div>
                       <p className="exp-org">{item.org}</p>
                       <p className="exp-desc">{item.desc}</p>
                     </div>
                   </li>
                 ))}
               </ol>
+
+              <div className="honors-subblock" id="honors">
+                <h3 className="exp-col-heading">
+                  Honors, patents &amp; advisory
+                </h3>
+                <ul className="honors-list">
+                  <li>
+                    <span className="honors-label">Patents</span>
+                    <span>
+                      <strong>Google Patent Award</strong>: Granted perception
+                      and autonomous systems patents at X (Google [X])
+                    </span>
+                  </li>
+                  <li>
+                    <span className="honors-label">Fellowships</span>
+                    <span>
+                      <strong>Google&ndash;CAHSI Doctoral Fellowship</strong>{' '}
+                      and <strong>NIH BD2K Fellowship</strong>
+                    </span>
+                  </li>
+                  <li>
+                    <span className="honors-label">Awards</span>
+                    <span>
+                      <strong>MICCAI STAR Award</strong> and{' '}
+                      <strong>SIDIM Outstanding Research Award</strong>
+                    </span>
+                  </li>
+                  <li>
+                    <span className="honors-label">Advisory</span>
+                    <span>
+                      Technical Advisor at{' '}
+                      <a
+                        href="https://www.visia.ai/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Visia AI
+                      </a>{' '}
+                      (2021&ndash;present)
+                    </span>
+                  </li>
+                  <li>
+                    <span className="honors-label">Mentorship</span>
+                    <span>
+                      Machine Learning Tutor at UC Santa Cruz (2020&ndash;2022)
+                    </span>
+                  </li>
+                  <li>
+                    <span className="honors-label">Languages</span>
+                    <span>English (native) and Spanish (native)</span>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ===================== Projects & Ventures ===================== */}
+      {/* ===================== Systems & Ventures — Hairline Two-Column Directory ===================== */}
       <section className="site-section" id="projects">
         <div className="site-container">
           <header className="section-head">
-            <h2 className="section-title">Systems, ventures &amp; apps</h2>
+            <h2 className="section-title">Systems &amp; ventures</h2>
           </header>
 
-          <div className="card-grid">
+          <div className="systems-grid">
             {PROJECTS.map((project) => (
-              <article key={project.name} className="info-card flex flex-col">
-                <div className="mb-4 flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-2">
+              <article key={project.name} className="system-row">
+                <div className="flex flex-none items-center gap-1.5 pt-0.5">
+                  <div className="resume-logo-badge">
+                    <Image
+                      src={project.logo}
+                      alt=""
+                      className="h-7 w-7 object-contain"
+                      unoptimized
+                    />
+                  </div>
+                  {project.secondLogo && (
                     <div className="resume-logo-badge">
                       <Image
-                        src={project.logo}
+                        src={project.secondLogo}
                         alt=""
                         className="h-7 w-7 object-contain"
                         unoptimized
                       />
                     </div>
-                    {project.secondLogo && (
-                      <div className="resume-logo-badge">
-                        <Image
-                          src={project.secondLogo}
-                          alt=""
-                          className="h-7 w-7 object-contain"
-                          unoptimized
-                        />
-                      </div>
-                    )}
-                  </div>
-                  <span className="badge badge-preprint">{project.tag}</span>
+                  )}
                 </div>
 
-                <h3 className="pub-title" style={{ fontSize: '1.02rem' }}>
+                <div className="system-body">
+                  <div className="system-head">
+                    <h3 className="system-name">
+                      <a
+                        href={project.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {project.name}
+                      </a>
+                    </h3>
+                    <span className="system-meta">{project.meta}</span>
+                  </div>
+                  <p className="system-desc">{project.desc}</p>
                   <a
                     href={project.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                  >
-                    {project.name}
-                  </a>
-                </h3>
-
-                <p className="exp-desc mt-2 flex-1">{project.desc}</p>
-
-                <div className="mt-5 border-t border-[var(--border)] pt-3">
-                  <a
-                    href={project.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent)] hover:underline"
+                    className="system-link"
                   >
                     <span>{project.linkLabel}</span>
-                    <ExternalArrowIcon className="h-3 w-3" />
+                    <ExternalArrowIcon className="h-3.5 w-3.5" />
                   </a>
                 </div>
               </article>
@@ -949,144 +831,107 @@ export default function Home({ articles }) {
         </div>
       </section>
 
-      {/* ===================== Honors, Patents & Advisory ===================== */}
-      <section className="site-section" id="honors">
+      {/* ===================== News & Open Releases ===================== */}
+      <section className="site-section" id="news">
         <div className="site-container">
           <header className="section-head">
-            <h2 className="section-title">Honors, patents &amp; service</h2>
+            <h2 className="section-title">News &amp; open releases</h2>
           </header>
 
-          <div className="card-grid">
-            <article className="info-card">
-              <h3 className="info-title">
-                <span className="info-icon">
-                  <TrophyOutlineIcon className="h-[18px] w-[18px]" />
-                </span>
-                <span>Honors &amp; fellowships</span>
-              </h3>
-              <ul className="info-list">
-                <li>
-                  <span className="info-year">Award</span>
-                  <span>MICCAI STAR Student Travel &amp; Research Award</span>
-                </li>
-                <li>
-                  <span className="info-year">Fellow</span>
-                  <span>Google&ndash;CAHSI Doctoral Research Fellowship</span>
-                </li>
-                <li>
-                  <span className="info-year">Patent</span>
-                  <span>Google Patent Award (X, The Moonshot Factory)</span>
-                </li>
-                <li>
-                  <span className="info-year">Award</span>
-                  <span>SIDIM Outstanding Research Award</span>
-                </li>
-                <li>
-                  <span className="info-year">Fellow</span>
-                  <span>NIH Big Data to Knowledge (BD2K) Fellowship</span>
-                </li>
-              </ul>
-            </article>
+          <div className="updates-split">
+            <div>
+              <ol className="news-list">
+                {visibleNews.map((item, idx) => (
+                  <li key={`${item.dateTime}-${idx}`} className="news-item">
+                    <time className="news-date" dateTime={item.dateTime}>
+                      {item.date}
+                    </time>
+                    <p>{item.content}</p>
+                  </li>
+                ))}
+              </ol>
 
-            <article className="info-card">
-              <h3 className="info-title">
-                <span className="info-icon">
-                  <OrbitCubeIcon className="h-[18px] w-[18px]" />
-                </span>
-                <span>Open models &amp; datasets</span>
-              </h3>
-              <ul className="info-list">
-                <li>
-                  <span className="info-year">2026</span>
+              {NEWS_ITEMS.length > 6 && (
+                <button
+                  type="button"
+                  className="text-toggle"
+                  aria-expanded={newsExpanded}
+                  onClick={() => setNewsExpanded((v) => !v)}
+                >
                   <span>
-                    <a
-                      href="https://huggingface.co/datasets/hcarrion/D-Synth"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-medium text-[var(--text)] hover:text-[var(--accent)]"
-                    >
-                      D-Synth &amp; DermDepth
-                    </a>
-                    : synthetic 3D dermatology dataset, weights &amp; Space
+                    {newsExpanded
+                      ? 'Show fewer updates'
+                      : `Show all updates (${NEWS_ITEMS.length})`}
                   </span>
-                </li>
-                <li>
-                  <span className="info-year">2026</span>
-                  <span>
-                    <a
-                      href="https://huggingface.co/datasets/hcarrion/ControllableGenDDI"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-medium text-[var(--text)] hover:text-[var(--accent)]"
-                    >
-                      ControllableGenDDI
-                    </a>
-                    : 266,136 skin-tone-balanced synthetic images
-                  </span>
-                </li>
-                <li>
-                  <span className="info-year">2025</span>
-                  <span>
-                    <a
-                      href="https://huggingface.co/datasets/Tera-AI/STRIDE"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-medium text-[var(--text)] hover:text-[var(--accent)]"
-                    >
-                      TARDIS &amp; STRIDE
-                    </a>
-                    : 1B spatio-temporal world model &amp; street-view graph
-                  </span>
-                </li>
-                <li>
-                  <span className="info-year">2023</span>
-                  <span>
-                    <a
-                      href="https://github.com/hectorcarrion/fedd"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-medium text-[var(--text)] hover:text-[var(--accent)]"
-                    >
-                      FEDD DDI Masks
-                    </a>
-                    : annotated lesion segmentation masks
-                  </span>
-                </li>
-              </ul>
-            </article>
+                  <ChevronDownSmallIcon
+                    className={clsx(
+                      'h-4 w-4 transition-transform duration-200',
+                      newsExpanded && 'rotate-180'
+                    )}
+                  />
+                </button>
+              )}
+            </div>
 
-            <article className="info-card">
-              <h3 className="info-title">
-                <span className="info-icon">
-                  <GraduationCapIcon className="h-[18px] w-[18px]" />
-                </span>
-                <span>Advisory, teaching &amp; stack</span>
+            <aside aria-label="Open models and datasets">
+              <h3 className="releases-col-heading">
+                Open models &amp; datasets
               </h3>
-              <ul className="info-list">
+              <ul className="releases-list">
                 <li>
-                  <span className="info-year">2021+</span>
-                  <span>Technical Advisor, Visia AI</span>
+                  <a
+                    href="https://huggingface.co/datasets/hcarrion/D-Synth"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    D-Synth &amp; DermDepth
+                  </a>
+                  Synthetic 3D dermatology dataset, weights, and live browser
+                  Space.
                 </li>
                 <li>
-                  <span className="info-year">UCSC</span>
-                  <span>Machine Learning Tutor &amp; Mentor (2020&ndash;2022)</span>
+                  <a
+                    href="https://huggingface.co/datasets/hcarrion/ControllableGenDDI"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    ControllableGenDDI
+                  </a>
+                  266,136 skin-tone-balanced synthetic dermatology images.
                 </li>
                 <li>
-                  <span className="info-year">Langs</span>
-                  <span>English (native) &middot; Spanish (native)</span>
+                  <a
+                    href="https://huggingface.co/datasets/Tera-AI/STRIDE"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    TARDIS &amp; STRIDE
+                  </a>
+                  1B-parameter spatio-temporal world model and street-view
+                  graph.
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/hectorcarrion/fedd"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    FEDD DDI Masks
+                  </a>
+                  Annotated lesion segmentation masks and diffusion probes.
                 </li>
               </ul>
-              <p className="info-subtitle">Core technical stack</p>
-              <ul className="chips">
-                <li style={{ padding: '4px 10px', fontSize: '0.78rem' }}>PyTorch</li>
-                <li style={{ padding: '4px 10px', fontSize: '0.78rem' }}>JAX / EasyLM</li>
-                <li style={{ padding: '4px 10px', fontSize: '0.78rem' }}>Python</li>
-                <li style={{ padding: '4px 10px', fontSize: '0.78rem' }}>C++</li>
-                <li style={{ padding: '4px 10px', fontSize: '0.78rem' }}>Swift</li>
-                <li style={{ padding: '4px 10px', fontSize: '0.78rem' }}>JEPA</li>
-                <li style={{ padding: '4px 10px', fontSize: '0.78rem' }}>Diffusion</li>
-              </ul>
-            </article>
+
+              <p
+                className="mt-6 text-[var(--muted)]"
+                style={{ fontSize: 'var(--text-sm)', lineHeight: 1.6 }}
+              >
+                <strong className="font-semibold text-[var(--text)]">
+                  Core stack:
+                </strong>{' '}
+                PyTorch, JAX, EasyLM, Python, C++, Swift, JEPA, Diffusion.
+              </p>
+            </aside>
           </div>
         </div>
       </section>
